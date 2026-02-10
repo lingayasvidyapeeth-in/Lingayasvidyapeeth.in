@@ -1,112 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Student Result Portal</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f4f8;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 420px;
-      margin: 60px auto;
-      background: #fff;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    }
-    h2 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    input, button {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      font-size: 16px;
-    }
-    button {
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #1e4fd8;
-    }
-    .result {
-      margin-top: 20px;
-      padding: 15px;
-      background: #f9fafb;
-      border-radius: 8px;
-      display: none;
-    }
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      color: #666;
-      margin-top: 15px;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Student Result</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f2f2f2;
+  margin:0;
+}
+.container{
+  max-width:900px;
+  margin:20px auto;
+  background:#fff;
+  padding:20px;
+}
+.header{
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+.info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  font-size:14px;
+  margin-bottom:20px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+th{
+  background:#f68b2c;
+  color:#fff;
+  padding:10px;
+  border:1px solid #ddd;
+}
+td{
+  padding:8px;
+  border:1px solid #ddd;
+}
+.summary{
+  margin-top:15px;
+  font-size:14px;
+}
+.footer{
+  margin-top:20px;
+  font-size:12px;
+  color:#444;
+}
+.buttons{
+  text-align:center;
+  margin-top:20px;
+}
+button{
+  padding:10px 18px;
+  margin:5px;
+  font-size:14px;
+  cursor:pointer;
+}
+</style>
 </head>
+
 <body>
 
 <div class="container">
-  <h2>Student Result Portal</h2>
 
-  <input type="text" id="roll" placeholder="Enter Roll Number">
-  <button onclick="showResult()">View Result</button>
+<div class="header">STUDENT RESULT</div>
 
-  <div class="result" id="resultBox"></div>
+<div class="info">
+  <div><b>Name:</b> Student Name</div>
+  <div><b>Examination:</b> December 2025</div>
 
-  <div class="footer">
-    For information purpose only
-  </div>
+  <div><b>Father's Name:</b> —</div>
+  <div><b>Year:</b> First</div>
+
+  <div><b>Mother's Name:</b> —</div>
+  <div><b>Semester:</b> I</div>
 </div>
 
-<script>
-  const results = {
-    "101": {
-      name: "Aarav Sharma",
-      maths: 78,
-      science: 82,
-      english: 74,
-      status: "PASS"
-    },
-    "102": {
-      name: "Rohan Verma",
-      maths: 65,
-      science: 70,
-      english: 68,
-      status: "PASS"
-    }
-  };
+<table>
+<tr>
+<th>S.No</th>
+<th>Course Name</th>
+<th>Credits</th>
+<th>Grade</th>
+</tr>
 
-  function showResult() {
-    const roll = document.getElementById("roll").value;
-    const box = document.getElementById("resultBox");
+<tr><td>1</td><td>Human Anatomy & Physiology</td><td>2</td><td>B</td></tr>
+<tr><td>2</td><td>Pharmaceutical Analysis-II</td><td>3</td><td>A</td></tr>
+<tr><td>3</td><td>Pharmaceutics</td><td>2</td><td>B</td></tr>
+<tr><td>4</td><td>Pharmaceutical Inorganic Chemistry</td><td>4</td><td>A</td></tr>
+<tr><td>5</td><td>Communication Skills</td><td>2</td><td>A</td></tr>
+<tr><td>6</td><td>Remedial Mathematics</td><td>1</td><td>D</td></tr>
+<tr><td>7</td><td>Human Anatomy & Physiology-I</td><td>1</td><td>B</td></tr>
+<tr><td>8</td><td>Pharmaceutical Analysis-I</td><td>2</td><td>A</td></tr>
+<tr><td>9</td><td>Pharmaceutics-I</td><td>2</td><td>A</td></tr>
+<tr><td>10</td><td>Pharmaceutical Inorganic Chemistry</td><td>1</td><td>B</td></tr>
+<tr><td>11</td><td>Communication Skills</td><td>1</td><td>O</td></tr>
+</table>
 
-    if (results[roll]) {
-      const r = results[roll];
-      box.style.display = "block";
-      box.innerHTML = `
-        <strong>Name:</strong> ${r.name}<br>
-        <strong>Maths:</strong> ${r.maths}<br>
-        <strong>Science:</strong> ${r.science}<br>
-        <strong>English:</strong> ${r.english}<br><br>
-        <strong>Status:</strong> ${r.status}
-      `;
-    } else {
-      box.style.display = "block";
-      box.innerHTML = "❌ Result not found. Please check Roll Number.";
-    }
-  }
-</script>
+<div class="summary">
+<b>Total Credits:</b> 29.0<br>
+<b>Credits Earned:</b> 21<br>
+<b>SGPA:</b> 8.14<br>
+<b>Percentage (Approx):</b> 73%<br><br>
+<b>Date of Printing:</b> 07 February 2026
+</div>
+
+<div class="footer">
+<b>Abbreviations:</b><br>
+O – Outstanding | A – Excellent | B – Good | D – Pass<br><br>
+
+<b>Disclaimer:</b><br>
+This result is provisional and for information purpose only.
+</div>
+
+<div class="buttons">
+<button onclick="window.print()">Print</button>
+<button onclick="location.reload()">Go to Result</button>
+</div>
+
+</div>
 
 </body>
 </html>
